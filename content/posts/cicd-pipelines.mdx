@@ -35,13 +35,13 @@ thumbnail: "/images/thumbnails/cicd.webp"
 AWS 콘솔에 접속해 인스턴스를 생성해줘야 합니다.
 
 - 인스턴스 시작 버튼 클릭
-  ![](https://velog.velcdn.com/images/boyfromthewell/post/fc90efd0-bd05-4b20-88e7-1df027695066/image.png)
+  ![EC2 인스턴스 목록 화면](/images/posts/cicd-pipelines/1.webp)
 
 운영체제-> Ubuntu 선택
 인스턴스 유형-> 프리티어 선택 (t2.micro)
 
 - 키 페어 생성
-  ![](https://velog.velcdn.com/images/boyfromthewell/post/b6fb641f-3d74-4d57-a4c3-f45344d797d7/image.png)
+  ![EC2 키 페어 생성 대화상자](/images/posts/cicd-pipelines/2.webp)
   여기서 생성한 키 페어 pem 파일이 자동으로 다운로드 되는데 꼭 안전한 파일에 잃어버리지 않도록 저장합니다.
 
 ### 1.2. SSH로 EC2 접속 (과금 주의)
@@ -54,13 +54,13 @@ AWS 콘솔에 접속해 인스턴스를 생성해줘야 합니다.
 
 > **주의: 🔥🔥탄력적 IP를 할당 받게되면 시간당 과금이 발생하니 테스트하고 꼭 인스턴스를 중지하셔야 합니다!!🔥🔥**
 
-![](https://velog.velcdn.com/images/boyfromthewell/post/395af9c9-07c7-40fb-9511-329803835290/image.png)
+![EC2 메뉴의 탄력적 IP 항목](/images/posts/cicd-pipelines/3.webp)
 
 좌측 메뉴 탄력적 IP -> 설정 그대로 생성 (지역은 인스턴스를 생성한 지역과 맞춰주셔야 합니다)
-![](https://velog.velcdn.com/images/boyfromthewell/post/6ee12b42-2a4c-4387-9209-b76f716a205f/image.png)
+![탄력적 IP 주소 할당 설정 화면](/images/posts/cicd-pipelines/4.webp)
 
 생성하게 되면 IP 주소가 할당되었다는 초록색 창이 뜨는데 탄력적 IP 주소 연결 버튼을 클릭합니다.
-![](https://velog.velcdn.com/images/boyfromthewell/post/a16b8c57-5ed9-4b3b-aefa-d94e8fd79510/image.png)
+![탄력적 IP 주소 연결 설정 화면](/images/posts/cicd-pipelines/5.webp)
 
 방금 생성한 인스턴스를 선택해주고, 프라이빗 IP 주소는 자동으로 그 인스턴스의 주소가 뜰텐데 그 주소를 선택해 줍니다.
 
@@ -272,7 +272,7 @@ Docker Hub 로그인
 **✅ 여기서 Github Secrets를 설정해줘야 합니다!**
 `GitHub → Repository → Settings → Secrets and Variables -> Actions`
 
-![](https://velog.velcdn.com/images/boyfromthewell/post/fb28262c-61f2-4aea-9be2-77157dbc534d/image.png)
+![GitHub Actions Secrets 설정 화면](/images/posts/cicd-pipelines/6.webp)
 
 `DOCKER_USERNAME` = Docker Hub 계정 아이디
 `DOCKER_PASSWORD` = Docker Hub 비밀번호
@@ -433,14 +433,14 @@ export default function Home() {
 CNA로 세팅한 작업 내용을 메인 리포지토리에 push합니다.
 
 ✅리포지토리의 Actions 탭에 들어가면 Github Actions가 수행중인 로그를 볼수 있습니다.
-![](https://velog.velcdn.com/images/boyfromthewell/post/4783b460-0578-4def-97c4-66950adf9eb2/image.png)
+![GitHub Actions 배포 실행 로그](/images/posts/cicd-pipelines/7.webp)
 
 오류 없이 정상적으로 모든 action들이 수행되었다면 다음과 같은 화면이 나옵니다 성공!
 
-![](https://velog.velcdn.com/images/boyfromthewell/post/cd4358a8-63b2-4557-a1bd-1bc5fa4f702c/image.png)
+![GitHub Actions 배포 성공 화면](/images/posts/cicd-pipelines/8.webp)
 
 설정한 도메인으로 접속하게 되면 모든 과정이 자동으로 처리되어 배포한 Next.js 앱이 정상적으로 실행된 모습입니다! 굳😁
-![](https://velog.velcdn.com/images/boyfromthewell/post/41b024e1-2b12-4bbf-96c3-5ff573186350/image.png)
+![배포된 Next.js 앱 첫 화면](/images/posts/cicd-pipelines/9.webp)
 
 추가적인 페이지를 만들어 다른 작업을 진행해보았습니다.
 ✅외부 API 호출하고 데이터를 받아 오는 페이지를 만들었습니다.
@@ -474,7 +474,7 @@ export default async function Page() {
 
 모든 작업이 정상적으로 수행됬고 todo 페이지에 접속해봤습니다.
 
-![](https://velog.velcdn.com/images/boyfromthewell/post/a736b873-76fd-4c0d-8968-d676e0301dee/image.png)
+![배포된 todo 페이지 화면](/images/posts/cicd-pipelines/10.webp)
 변동사항이 적용되었고 배포가 잘되었습니다. 개꿀~😁
 
 > **만약에 이 글을 보고 따라하신 분이 있다면 꼭 인스턴스 종료해주세요!!! 안그러면 과금 계속 됩니다ㅠㅠ**

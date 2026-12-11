@@ -274,7 +274,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
 }
 ```
 
-# 2. 라우트 세팅
+## 2. 라우트 세팅
 
 이제 프로젝트의 루트 페이지를 생성해보겠습니다.
 
@@ -289,7 +289,7 @@ TanStack Router는 **폴더 기반 라우팅**, **코드 기반 라우팅** 두�
 
 `app 폴더-> routes 폴더 -> index.tsx` 빈 파일을 생성만 해줍니다.
 
-![](https://velog.velcdn.com/images/boyfromthewell/post/e59fe7b2-bff4-40fc-8068-0d0152885ca5/image.png)
+![app/routes 폴더 구조](/images/posts/tanstack-start-1/1.webp)
 
 그리고 `npm run dev`로 개발 서버를 가동해봤습니다.
 
@@ -330,10 +330,10 @@ function RouteComponent() {
 
 코드를 일부 수정한후 `localhost:3000` 에 접속해봤습니다.
 
-![](https://velog.velcdn.com/images/boyfromthewell/post/04d35268-3243-4b16-b706-4ac8d0d6588f/image.png)
+![Hello TanStack Start! 개발 서버 화면](/images/posts/tanstack-start-1/2.webp)
 저의 첫 TanStack Start 프로젝트가 잘 작동하는 모습입니다!
 
-## TailWind CSS 세팅
+### TailWind CSS 세팅
 
 추가적으로 스타일 라이브러리로 TailWind CSS를 사용하고 싶어 빠르게 세팅해보겠습니다.
 
@@ -407,7 +407,7 @@ export const Route = createRootRoute({
 
 가져온 스타일시트를 head() 함수 안의 links 배열에 추가해 `<head>` 태그를 구성해줍니다.
 
-## 추가 페이지 구성
+### 추가 페이지 구성
 
 라우트 구성 방식은 TanStack Router 방식을 따릅니다.
 
@@ -456,13 +456,13 @@ function RouteComponent() {
 
 물론 페이지 컴포넌트를 자동으로 생성해줍니다.
 
-![](https://velog.velcdn.com/images/boyfromthewell/post/49a84f9b-189b-468f-805b-7724453d7ad0/image.png)
+![Posts 헤더 레이아웃 화면](/images/posts/tanstack-start-1/3.webp)
 
 프로젝트의 `localhost:3000/posts` 경로로 접속해보면 헤더 레이아웃이 잘 설정되어있습니다.
 
 ---
 
-## Path Params 사용
+### Path Params 사용
 
 그 다음으로는 Path Params를 사용하는 `posts` 페이지의 하위 페이지를 구성해보겠습니다.
 
@@ -473,7 +473,7 @@ function RouteComponent() {
 
 조금은 복잡하지만 Next.js 라우팅 방식과 비슷해 적응하는데 어려움은 없었던 것 같습니다.
 
-![](https://velog.velcdn.com/images/boyfromthewell/post/cb640327-0483-4a9e-8344-f6c075435f94/image.png)
+![$postId 라우트 폴더 구조](/images/posts/tanstack-start-1/4.webp)
 
 ```tsx
 import { createFileRoute } from "@tanstack/react-router";
@@ -488,7 +488,7 @@ function RouteComponent() {
 ```
 
 물론 해당 페이지를 담당하는 코드가 자동으로 작성 되었고 `localhost:3000/posts/123` 경로로 접속 해봤습니다.
-![](https://velog.velcdn.com/images/boyfromthewell/post/af03e838-7c53-4146-a94e-55994b3258d1/image.png)
+![posts/$postId 기본 페이지 화면](/images/posts/tanstack-start-1/5.webp)
 
 레이아웃까지 잘 렌더링 되었습니다.
 다음으로는 해당 페이지의 Path Param을 가져오겠습니다.
@@ -513,7 +513,7 @@ export const Route = createFileRoute("/posts/_post-layout/$postId/")({
 ```
 
 강력한 타입 지원 라우팅 덕분에 자동으로 타입 추론이 되어 간편했습니다.
-![](https://velog.velcdn.com/images/boyfromthewell/post/e86e26bd-6aef-46d1-b498-acb92f8d1860/image.png)
+![params.postId 타입 자동완성](/images/posts/tanstack-start-1/6.webp)
 
 ```tsx
 import { createFileRoute } from "@tanstack/react-router";
@@ -535,57 +535,57 @@ function RouteComponent() {
 
 이후 컴포넌트 내부에서는 TanStack Router가 제공하는 `useLoaderData` 훅을 사용해 loader 함수에서 반환한 postId 값을 불러올 수 있습니다.
 
-![](https://velog.velcdn.com/images/boyfromthewell/post/713cb613-26a6-440b-b080-f97f46a10b6e/image.png)
+![Path Param이 표시된 posts/123 페이지](/images/posts/tanstack-start-1/7.webp)
 `localhost:3000/posts/123`에 접속해보면 해당하는 Path Param을 잘 가져온 모습입니다.
 
 loader 함수는 단순히 클라이언트에서만 실행되는 것이 아닌 SSR 환경에서 실행되기 때문에 초기 페이지 로딩 시점에 필요한 데이터를 미리 가져오는 기능도 구현이 가능합니다.
 
-# 3. 데이터베이스 설정
+## 3. 데이터베이스 설정
 
 서버 사이드 방식이기 때문에 DB에 직접 접근해 데이터를 불러오거나 전송하는 동작도 구현할 수 있습니다.
 이 부분은 이후에 다뤄볼 예정이지만 미리 프로젝트에 필요한 기본 세팅을 진행했습니다.
 
-## Neon DB 세팅
+### Neon DB 세팅
 
 공식 문서에서는 `Neon` 이라는 데이터베이스 제공자를 추천하고 있습니다.
 
 https://neon.tech/
 
 회원가입을 완료한뒤 새 프로젝트를 만듭니다.
-![](https://velog.velcdn.com/images/boyfromthewell/post/c4767c05-9554-437a-81f8-0552b576b7a8/image.png)
+![Neon 새 프로젝트 생성 화면](/images/posts/tanstack-start-1/8.webp)
 
 프로젝트 이름만 설정해주고 모든 설정은 디폴트값으로 두었습니다.
 
-## drizzle ORM 세팅
+### drizzle ORM 세팅
 
 그 다음으로는 DB 스키마 작성을 위해 `drizzle` 이라는 TypeScript 기반의 SQL ORM을 세팅하겠습니다.
 
 https://orm.drizzle.team/docs/get-started
 
-![](https://velog.velcdn.com/images/boyfromthewell/post/d75d9e35-acaa-4b84-b2b6-0d4fb0d011f2/image.png)
+![Drizzle 시작하기 문서](/images/posts/tanstack-start-1/9.webp)
 
 Neon 버튼을 클릭한후 설명대로 그대로 진행하면 됩니다.
 
-### 1. 패키지 설치
+#### 1. 패키지 설치
 
 ```bash
 npm i drizzle-orm @neondatabase/serverless dotenv
 npm i -D drizzle-kit tsx
 ```
 
-### 2. 환경 변수 등록
+#### 2. 환경 변수 등록
 
 프로젝트 루트 경로에 `.env` 파일을 생성 후 환경 변수를 등록해주어야 합니다.
 
 우선 Neon 콘솔의 생성한 프로젝트 대쉬보드에서 상단의 Connect 버튼을 클릭 후 Connection String 값을 복사해주어 `env` 파일에 넣어줍니다.
 
-![](https://velog.velcdn.com/images/boyfromthewell/post/b029c17c-7574-4bdf-9e6d-2266148c1ff3/image.png)
+![Neon 연결 문자열 확인 화면](/images/posts/tanstack-start-1/10.webp)
 
 ```
 DATABASE_URL = 'postgresql://neondb_owner:npg_...'
 ```
 
-### 3. Drizzle ORM 데이터베이스 연결, 테이블 스키마 작성
+#### 3. Drizzle ORM 데이터베이스 연결, 테이블 스키마 작성
 
 프로젝트 루트 경로에 `db` 폴더를 만들고 인덱스 파일을 작성해주었습니다.
 
@@ -614,7 +614,7 @@ export const postsTable = pgTable("posts", {
 `posts` 이름을 가지는 테이블 입니다.
 다양한 스키마 정의 방식을 지원하지만 필요한 부분만 간단하게 사용했습니다.
 
-### 5. drizzle config 파일 작성
+#### 5. drizzle config 파일 작성
 
 마찬가지로 프로젝트 루트경로에 `drizzle.config.ts` 파일을 작성해주었습니다.
 
@@ -641,7 +641,7 @@ npx drizzle-kit push
 
 데이터베이스에 스키마 변경사항을 적용하는 과정입니다.
 
-![](https://velog.velcdn.com/images/boyfromthewell/post/c0fa1361-e71f-472a-984b-513df6f2a0fd/image.png)
+![Neon에 생성된 빈 posts 테이블](/images/posts/tanstack-start-1/11.webp)
 
 다시 Neon 데이터베이스에 만들어둔 프로젝트 대시보드로 들어가보면 정의한 `posts` 테이블이 잘 들어 가있는 모습입니다!
 
