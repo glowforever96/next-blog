@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getAllPosts } from "@/entities/post";
 import { ArchiveList } from "@/widgets/archive";
-import { SITE_URL } from "@/shared/lib/site";
+import { SITE_NAME, SITE_URL } from "@/shared/lib/site";
 
 export function generateMetadata(): Metadata {
   return {
@@ -22,8 +22,8 @@ export function generateMetadata(): Metadata {
       type: "website",
       locale: "ko_KR",
       url: `${SITE_URL}/archive`,
-      siteName: "soonyong devlog",
-      title: "전체 글 | soonyong.devlog",
+      siteName: SITE_NAME,
+      title: `전체 글 | ${SITE_NAME}`,
       description: "soonyong.devlog에 작성된 모든 글의 목록입니다.",
     },
     alternates: {

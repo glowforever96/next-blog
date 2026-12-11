@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import GuestbookList from "@/features/guestbook/ui/guestbook-list";
-import { SITE_URL } from "@/shared/lib/site";
+import { SITE_NAME, SITE_URL } from "@/shared/lib/site";
 
 export const metadata: Metadata = {
   title: "방명록",
-  description: "soonyong devlog 방명록",
+  description: `${SITE_NAME} 방명록`,
   alternates: {
     canonical: `${SITE_URL}/guestbook`,
   },
   openGraph: {
-    title: "방명록 | soonyong devlog",
-    description: "soonyong devlog 방명록",
+    title: `방명록 | ${SITE_NAME}`,
+    description: `${SITE_NAME} 방명록`,
     url: `${SITE_URL}/guestbook`,
     type: "website",
   },

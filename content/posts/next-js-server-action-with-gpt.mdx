@@ -262,7 +262,7 @@ if (!date || date.trim() === "" || date.length !== 8) {
 
 간단한 에러처리도 해주었습니다. 유효하지 않은 값을 입력시 해당 객체를 리턴해 state 값에 담깁니다.
 
-![](https://velog.velcdn.com/images/boyfromthewell/post/7f0afcda-20ed-4f18-a032-96cbad9e6f3e/image.png)
+![생년월일 유효성 에러 메시지](/images/posts/next-js-server-action-with-gpt/1.webp)
 
 ### 전생 정보 요청, 이미지 생성
 
@@ -355,7 +355,7 @@ export default function Home() {
 ```
 
 요청이 성공적으로 수행된뒤 서버액션 함수에서 리턴한 객체가 state에 담기게 됩니다.
-![](https://velog.velcdn.com/images/boyfromthewell/post/bdcad440-0093-461f-b3c2-1f225976375b/image.png)
+![서버 액션 응답 객체 콘솔 로그](/images/posts/next-js-server-action-with-gpt/2.webp)
 
 이제 MyResult 컴포넌트에 해당 데이터를 전달해주었습니다.
 
@@ -381,7 +381,7 @@ export default function MyResult({ desc, url }: { desc: string; url: string }) {
 }
 ```
 
-![](https://velog.velcdn.com/images/boyfromthewell/post/3d1d6d2f-7c15-40c3-8916-7027508e376e/image.png)
+![전생 분석 결과와 생성된 이미지](/images/posts/next-js-server-action-with-gpt/3.webp)
 
 > _OpenAI API와 리액트의 서버액션을 활용해 간단하고 재밌는 토이프로젝트를 만들수 있었습니다.
 > 서버액션을 통해 별도의 상태 관리 (useState, useEffect 등,,,,)가 필요없어 코드가 간결해졌다는 점이 마음에 들었습니다. 별도의 API 엔드포인트가 필요 없이 폼 데이터를 서버에서 바로 처리 가능하다는 점도 재미있었습니다.

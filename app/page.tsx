@@ -3,7 +3,7 @@ import { getSidebarData } from "@/entities/post/lib/sidebar";
 import Sidebar from "@/widgets/sidebar/ui/sidebar";
 import PostsList from "@/widgets/posts-list/ui/posts-list";
 import { getSearchPosts } from "@/entities/post/api/mdx";
-import { SITE_URL } from "@/shared/lib/site";
+import { RSS_ALTERNATE, SITE_URL } from "@/shared/lib/site";
 
 interface HomeProps {
   searchParams: Promise<{ c?: string; t?: string; page?: string }>;
@@ -16,7 +16,7 @@ export async function generateMetadata({
   const hasFilter = Boolean(c || t || page);
 
   if (!hasFilter) {
-    return { alternates: { canonical: SITE_URL } };
+    return { alternates: { canonical: SITE_URL, types: RSS_ALTERNATE } };
   }
 
   return {

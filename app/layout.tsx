@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { SITE_URL } from "@/shared/lib/site";
+import {
+  AUTHOR_NAME,
+  DEFAULT_OG_IMAGE,
+  RSS_ALTERNATE,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from "@/shared/lib/site";
 import Header from "@/widgets/header/ui/header";
 import Footer from "@/widgets/footer/ui/footer";
 import { ThemeProvider } from "@/shared/ui/theme-provider";
@@ -18,11 +25,10 @@ const pretendard = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "soonyong.devlog",
-    template: "%s | soonyong.devlog",
+    default: SITE_NAME,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "프론트엔드 개발자 권순용의 개발 블로그입니다. React, Next.js, TypeScript 등 웹 개발 관련 지식과 경험을 공유합니다.",
+  description: SITE_DESCRIPTION,
 
   metadataBase: new URL(SITE_URL),
   keywords: [
@@ -38,32 +44,29 @@ export const metadata: Metadata = {
     "soonyong",
   ],
 
-  authors: [{ name: "권순용", url: SITE_URL }],
-  creator: "권순용",
-  publisher: "권순용",
+  authors: [{ name: AUTHOR_NAME, url: `${SITE_URL}/about` }],
+  creator: AUTHOR_NAME,
+  publisher: AUTHOR_NAME,
+
+  alternates: {
+    types: RSS_ALTERNATE,
+  },
 
   openGraph: {
     type: "website",
     locale: "ko_KR",
     url: SITE_URL,
-    siteName: "soonyong devlog",
-    title: "soonyong devlog",
-    description: "프론트엔드 개발자 권순용의 개발 블로그입니다.",
-    images: [
-      {
-        url: "/images/me.webp",
-        width: 1200,
-        height: 630,
-        alt: "soonyong devlog",
-      },
-    ],
+    siteName: SITE_NAME,
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "soonyong devlog",
-    description: "프론트엔드 개발자 권순용의 개발 블로그입니다.",
-    images: ["/images/me.webp"],
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE.url],
   },
 
   robots: {

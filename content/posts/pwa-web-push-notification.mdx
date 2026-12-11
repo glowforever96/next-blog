@@ -399,7 +399,7 @@ export async function POST(request: Request) {
 }
 ```
 
-![](https://velog.velcdn.com/images/boyfromthewell/post/9b75337f-6913-4714-a1b6-b06b4d7cdc46/image.png)
+![DB에 저장된 푸시 구독 테이블](/images/posts/pwa-web-push-notification/1.webp)
 
 실제로 저장된 테이블을 보면 구독(기기)마다 endpoint URL이 하나씩 들어 있고, 이 URL은 브라우저가 쓰는 푸시 서비스(Google FCM, Apple APNs 등)가 구독마다 발급해 준 고유 주소임을 알 수 있습니다.
 
@@ -628,7 +628,7 @@ self.addEventListener("notificationclick", (event) => {
 
 여기까지 과정을 따라가면, 브라우저에서 푸시 알림이 정상적으로 뜨는 것을 확인할 수 있었습니다.
 
-![](https://velog.velcdn.com/images/boyfromthewell/post/3bacf64d-0d69-478b-b149-861722d3782c/image.jpeg)
+![휴대폰에 표시된 푸시 알림](/images/posts/pwa-web-push-notification/2.webp)
 
 (가족 전용 앱으로 재미삼아 만들었는데 아내가 좋아하는 것을 보니 괜히 뿌듯했습니다ㅎㅎ)
 

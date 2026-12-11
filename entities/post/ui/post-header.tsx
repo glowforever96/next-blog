@@ -1,8 +1,6 @@
-import { Suspense } from "react";
 import TimeClient from "@/shared/ui/time-client";
 import { formatAbsoluteDate } from "@/shared/lib/date";
 import ViewCounter from "./view-counter";
-import { Spinner } from "@/shared/ui/spinner";
 import { ClockIcon } from "lucide-react";
 
 export default function PostHeader({
@@ -27,9 +25,7 @@ export default function PostHeader({
         <div className="flex items-center gap-4 text-muted-foreground">
           <TimeClient date={date} fallbackText={fallbackText} />
 
-          <Suspense fallback={<Spinner />}>
-            <ViewCounter slug={slug} />
-          </Suspense>
+          <ViewCounter slug={slug} />
           <span className="flex items-center gap-1 text-sm text-muted-foreground">
             <ClockIcon className="size-3.5" />
             {readingTime}분
