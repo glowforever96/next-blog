@@ -49,9 +49,9 @@ export default function PostCard({
               {formatRelativeDate({ date: post.date, now: new Date() })}
             </time>
           </div>
-          <h3 className="text-lg font-semibold mb-2 text-card-foreground">
+          <h2 className="text-lg font-semibold mb-2 text-card-foreground">
             {post.title}
-          </h3>
+          </h2>
           <p className="text-muted-foreground text-sm">{post.description}</p>
           <div className="flex items-center gap-2 mt-4 flex-wrap">
             {post.tags.map((tag) => (

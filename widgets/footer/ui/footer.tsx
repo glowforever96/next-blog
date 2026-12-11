@@ -25,6 +25,13 @@ export default function Footer() {
         >
           방명록
         </Link>
+        {/* 라우트 핸들러가 만드는 XML이라 next/link 대신 일반 링크 */}
+        <a
+          href="/rss.xml"
+          className="text-muted-foreground hover:text-blue-600 transition-colors"
+        >
+          RSS
+        </a>
       </nav>
       <p className="text-muted-foreground text-center text-xs md:text-sm">
         &copy; 2025 SOONYONG KWON. All rights reserved.

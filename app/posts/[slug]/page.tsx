@@ -9,7 +9,13 @@ import {
   PostNavigation,
 } from "@/entities/post";
 import { Giscus } from "@/features/comments";
-import { SITE_URL } from "@/shared/lib/site";
+import {
+  AUTHOR_NAME,
+  RSS_ALTERNATE,
+  SITE_NAME,
+  SITE_URL,
+  absoluteUrl,
+} from "@/shared/lib/site";
 import { getReadingTime } from "@/shared/lib/reading-time";
 
 const getPostCached = cache((slug: string) => getPostBySlug(slug));
@@ -37,20 +43,24 @@ export async function generateMetadata({
     return {};
   }
 
+  const url = `${SITE_URL}/posts/${slug}`;
+
   return {
     title: post.title,
     description: post.metaDescription,
-    authors: [{ name: post.author }],
-    keywords: post.title.split(" ").concat(["개발", "프론트엔드", "블로그"]),
+    authors: [{ name: post.author, url: `${SITE_URL}/about` }],
+    keywords: post.tags,
     openGraph: {
       type: "article",
       locale: "ko_KR",
-      url: `${SITE_URL}/posts/${slug}`,
-      siteName: "soonyong devlog",
+      url,
+      siteName: SITE_NAME,
       title: post.title,
       description: post.metaDescription,
       publishedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
       authors: [post.author],
+      tags: post.tags,
       images: [
         {
           url: post.thumbnail,
@@ -67,18 +77,8 @@ export async function generateMetadata({
       images: [post.thumbnail],
     },
     alternates: {
-      canonical: `${SITE_URL}/posts/${slug}`,
-    },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-      },
+      canonical: url,
+      types: RSS_ALTERNATE,
     },
   };
 }
@@ -98,26 +98,30 @@ export default async function PostPage({
   const [previousPost, nextPost] = getAdjacentPostsCached(slug);
   const readingTime = getReadingTime(post.content);
 
+  const url = `${SITE_URL}/posts/${slug}`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
     description: post.metaDescription,
-    image: post.thumbnail,
+    image: absoluteUrl(post.thumbnail),
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updated ?? post.date,
+    keywords: post.tags.join(", "),
+    inLanguage: "ko-KR",
     author: {
       "@type": "Person",
-      name: post.author,
+      name: AUTHOR_NAME,
+      url: `${SITE_URL}/about`,
     },
     publisher: {
-      "@type": "Organization",
-      name: "soonyong devlog",
+      "@type": "Person",
+      name: AUTHOR_NAME,
       url: SITE_URL,
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${SITE_URL}/posts/${slug}`,
+      "@id": url,
     },
   };
 
@@ -125,7 +129,10 @@ export default async function PostPage({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        // 본문 문자열에 </script>가 들어가도 태그가 닫히지 않도록 <를 이스케이프
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
       />
       <article>
         <PostHeader

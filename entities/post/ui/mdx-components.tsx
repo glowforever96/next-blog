@@ -118,6 +118,8 @@ export const MDXComponents = {
     <img
       className="max-w-full md:max-w-2xl lg:max-w-3xl mx-auto my-6"
       alt={props.alt || ""}
+      loading="lazy"
+      decoding="async"
       {...props}
     />
   ),

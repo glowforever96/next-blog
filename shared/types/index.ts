@@ -2,6 +2,8 @@ interface BlogPost {
   slug: string;
   title: string;
   date: string;
+  // 글을 고친 날짜(선택). sitemap lastModified와 JSON-LD dateModified에 쓴다
+  updated?: string;
   description: string;
   metaDescription?: string;
   author: string;
